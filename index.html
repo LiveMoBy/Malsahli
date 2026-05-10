@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mubarak Alsahli — GRC Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#06090E;
+  --bg2:#090D14;
+  --surface:#0F1520;
+  --surface2:#141D2B;
+  --surface3:#192234;
+  --border:rgba(82,157,219,0.1);
+  --border2:rgba(82,157,219,0.2);
+  --border3:rgba(82,157,219,0.35);
+  --ink:#EEF2FF;
+  --ink2:#B8C8E0;
+  --muted:#637590;
+  --accent:#529DDB;
+  --accent2:#7BB8E8;
+  --accent3:#3A7DC4;
+  --gold:#E8B84B;
+  --green:#3DD68C;
+  --red:#F06A6A;
+  --purple:#A78BFA;
+  --glow:rgba(82,157,219,0.18);
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:300;
+  line-height:1.7;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ─── NOISE ─── */
+body::after{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:999;mix-blend-mode:multiply;opacity:.3;
+}
+
+/* ─── CURSOR ─── */
+#cur{position:fixed;width:8px;height:8px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .15s,height .15s}
+#cur-ring{position:fixed;width:32px;height:32px;border:1.5px solid rgba(15,118,210,.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%)}
+body.hovering #cur{width:14px;height:14px;background:var(--accent2)}
+body.hovering #cur-ring{width:52px;height:52px;border-color:var(--accent);box-shadow:0 0 16px rgba(15,118,210,.2)}
+
+/* ─── GRID BG ─── */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:linear-gradient(rgba(15,30,60,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(15,30,60,.04) 1px,transparent 1px);
+  background-size:72px 72px;pointer-events:none;z-index:0;
+}
+
+/* ─── GLOW ORBS ─── */
+.orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(80px);animation:drift 12s ease-in-out infinite}
+.orb1{width:600px;height:600px;background:radial-gradient(circle,rgba(15,118,210,.06) 0%,transparent 70%);top:-100px;left:-150px;animation-delay:0s}
+.orb2{width:500px;height:500px;background:radial-gradient(circle,rgba(124,58,237,.04) 0%,transparent 70%);bottom:10%;right:-100px;animation-delay:-5s}
+.orb3{width:400px;height:400px;background:radial-gradient(circle,rgba(5,150,105,.035) 0%,transparent 70%);top:50%;left:40%;animation-delay:-9s}
+
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-40px) scale(1.05)}66%{transform:translate(-20px,25px) scale(.96)}}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1rem 5rem;
+  background:rgba(248,249,251,.92);
+  backdrop-filter:blur(24px) saturate(1.4);
+  border-bottom:1px solid var(--border);
+  transition:padding .3s;
+}
+nav.scrolled{padding:.75rem 5rem;background:rgba(248,249,251,.97)}
+
+.nav-brand{display:flex;align-items:center;gap:.75rem;text-decoration:none}
+.nav-brand-mark{
+  width:34px;height:34px;border-radius:8px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Space Grotesk',sans-serif;font-size:.85rem;font-weight:800;color:#fff;
+  box-shadow:0 0 16px rgba(82,157,219,.3);
+}
+.nav-brand-name{font-family:'Space Grotesk',sans-serif;font-size:.92rem;font-weight:700;color:var(--ink);letter-spacing:.03em}
+.nav-brand-name span{color:var(--accent)}
+
+.nav-links{display:flex;gap:.25rem;list-style:none}
+.nav-links a{
+  text-decoration:none;color:var(--muted);
+  font-size:.75rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  padding:.45rem .85rem;border-radius:6px;
+  transition:all .2s;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--ink);background:rgba(82,157,219,.1)}
+
+.nav-cta{
+  background:var(--accent);color:var(--bg)!important;
+  padding:.45rem 1.1rem!important;
+  font-weight:600!important;
+  border-radius:6px;
+  box-shadow:0 4px 14px rgba(15,118,210,.22);
+}
+.nav-cta:hover{background:var(--accent2)!important;box-shadow:0 6px 22px rgba(15,118,210,.35)!important}
+
+/* ─── HERO ─── */
+.hero{
+  min-height:100vh;display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;padding:9rem 5rem 5rem;gap:5rem;
+  position:relative;z-index:1;
+}
+
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent);background:rgba(15,118,210,.07);
+  border:1px solid rgba(15,118,210,.2);
+  padding:.4rem 1rem;border-radius:50px;margin-bottom:2rem;
+}
+.blink{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+.hero-name{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(3rem,5.5vw,5.8rem);
+  font-weight:800;line-height:.98;
+  letter-spacing:-.03em;margin-bottom:.5rem;
+}
+.hero-name .line1{color:var(--ink);display:block}
+.hero-name .line2{
+  display:block;
+  background:linear-gradient(120deg,var(--accent3) 0%,var(--accent) 50%,var(--purple) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+.hero-certs{
+  font-family:'Space Mono',monospace;
+  font-size:.72rem;color:var(--muted);
+  letter-spacing:.12em;margin-bottom:1.8rem;
+}
+.hero-certs span{color:var(--accent);margin:0 .4rem}
+
+.hero-bio{font-size:1.02rem;color:var(--ink2);max-width:46ch;line-height:1.85;margin-bottom:2.5rem}
+
+.hero-actions{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.8rem 1.7rem;border-radius:8px;
+  font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  text-decoration:none;transition:all .25s;cursor:none;
+}
+.btn-solid{
+  background:var(--accent);color:#fff;
+  box-shadow:0 4px 16px rgba(15,118,210,.25);
+}
+.btn-solid:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 8px 28px rgba(15,118,210,.35)}
+.btn-ghost{
+  background:transparent;color:var(--ink2);
+  border:1px solid var(--border2);
+}
+.btn-ghost:hover{border-color:var(--border3);color:var(--ink);background:rgba(82,157,219,.06);transform:translateY(-2px)}
+
+/* PROFILE PHOTO AREA */
+.hero-right{display:flex;flex-direction:column;gap:1.5rem;opacity:0;animation:fadeUp .9s .4s forwards}
+
+.profile-photo-wrap{
+  position:relative;
+  width:100%;
+  aspect-ratio:4/3;
+  border-radius:20px;
+  overflow:hidden;
+  border:1px solid var(--border2);
+}
+
+.profile-photo-wrap img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .6s ease;
+}
+.profile-photo-wrap:hover img{transform:scale(1.03)}
+
+/* Photo placeholder */
+.photo-placeholder{
+  width:100%;height:100%;
+  background:linear-gradient(135deg,#EEF1F7 0%,#E5E9F2 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:1rem;text-align:center;padding:2rem;
+}
+.photo-placeholder-icon{font-size:3rem;opacity:.4}
+.photo-placeholder-text{font-size:.82rem;color:var(--muted);line-height:1.6}
+.photo-placeholder-hint{
+  font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);opacity:.7;
+}
+
+/* Glow border on photo */
+.profile-photo-wrap::before{
+  content:'';position:absolute;inset:-1px;border-radius:20px;
+  background:linear-gradient(135deg,rgba(15,118,210,.25),rgba(124,58,237,.15),rgba(15,118,210,.08));
+  z-index:-1;
+}
+
+.profile-glow{
+  position:absolute;bottom:-30px;left:50%;transform:translateX(-50%);
+  width:80%;height:60px;
+  background:radial-gradient(ellipse,rgba(15,118,210,.15) 0%,transparent 70%);
+  filter:blur(20px);pointer-events:none;
+}
+
+/* Mini stat chips */
+.hero-chips{display:flex;gap:.7rem;flex-wrap:wrap}
+.chip{
+  display:flex;align-items:center;gap:.5rem;
+  padding:.5rem 1rem;border-radius:8px;
+  background:var(--surface);border:1px solid var(--border);
+  font-size:.78rem;font-weight:500;color:var(--ink2);box-shadow:0 2px 8px rgba(15,30,60,.06);
+  transition:border-color .2s;
+}
+.chip:hover{border-color:var(--border2)}
+.chip-val{font-weight:700;color:var(--accent);font-family:'Space Grotesk',sans-serif;font-size:.9rem}
+
+/* ─── STATS ─── */
+.stats-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  background:var(--bg2);position:relative;z-index:1;
+}
+.stat-cell{
+  padding:2rem;text-align:center;border-right:1px solid var(--border);
+  position:relative;overflow:hidden;transition:background .3s;
+}
+.stat-cell:last-child{border-right:none}
+.stat-cell:hover{background:rgba(82,157,219,.04)}
+.stat-cell::before{
+  content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:0;height:2px;background:var(--accent);transition:width .4s;
+}
+.stat-cell:hover::before{width:60%}
+.stat-n{
+  font-family:'Space Grotesk',sans-serif;font-size:2.5rem;font-weight:800;
+  color:var(--accent);display:block;line-height:1;
+}
+.stat-l{font-size:.7rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-top:.35rem}
+
+/* ─── SECTIONS ─── */
+section{padding:7rem 5rem;position:relative;z-index:1}
+.section-alt{background:var(--bg2)}
+
+.eyebrow{
+  font-family:'Space Mono',monospace;
+  font-size:.67rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:.8rem;display:flex;align-items:center;gap:.6rem;
+}
+.eyebrow::before{content:'//';opacity:.5}
+
+.section-h{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(2rem,3.5vw,3rem);font-weight:700;
+  letter-spacing:-.03em;line-height:1.1;margin-bottom:1rem;
+}
+.section-h em{font-style:normal;color:var(--accent)}
+.section-sub{font-size:1rem;color:var(--muted);max-width:55ch;line-height:1.8;margin-bottom:3.5rem}
+
+/* ─── ABOUT ─── */
+.about-grid{display:grid;grid-template-columns:1fr 380px;gap:5rem;align-items:start}
+
+.about-text p{font-size:.97rem;color:var(--ink2);line-height:1.9;margin-bottom:1.2rem}
+
+.tags-wrap{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
+.tag{
+  font-size:.72rem;font-weight:500;color:var(--accent);
+  background:rgba(15,118,210,.07);border:1px solid rgba(15,118,210,.16);
+  padding:.28rem .8rem;border-radius:50px;transition:all .2s;cursor:default;
+}
+.tag:hover{background:rgba(15,118,210,.14);border-color:rgba(15,118,210,.38);transform:translateY(-1px)}
+
+/* Terminal card */
+.terminal{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;overflow:hidden;
+  box-shadow:0 20px 60px rgba(15,30,60,.1),0 4px 16px rgba(15,30,60,.06);
+}
+.terminal-bar{
+  padding:.7rem 1rem;background:var(--ink);border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:.5rem;
+}
+.t-dot{width:10px;height:10px;border-radius:50%}
+.t-title{font-family:'Space Mono',monospace;font-size:.7rem;color:var(--muted);margin-left:.5rem}
+.terminal-body{padding:1.4rem 1.6rem}
+.t-line{display:flex;justify-content:space-between;align-items:center;padding:.55rem 0;border-bottom:1px solid rgba(82,157,219,.06);font-size:.83rem}
+.t-line:last-child{border-bottom:none}
+.t-key{color:var(--muted);font-family:'Space Mono',monospace;font-size:.75rem}
+.t-val{color:var(--ink);font-weight:500}
+.t-val.ok{color:var(--green);display:flex;align-items:center;gap:.4rem}
+.t-val.ok::before{content:'●';font-size:.55rem}
+.t-val.accent{color:var(--accent)}
+
+/* ─── EXPERTISE ─── */
+.exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.exp-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:2rem;position:relative;overflow:hidden;
+  transition:all .35s;opacity:0;animation:riseUp .6s forwards;cursor:default;
+}
+.exp-card::after{
+  content:'';position:absolute;inset:0;border-radius:14px;
+  background:radial-gradient(circle at 50% 0%,rgba(15,118,210,.07) 0%,transparent 65%);
+  opacity:0;transition:opacity .3s;
+}
+.exp-card:hover{transform:translateY(-6px);border-color:var(--border3);box-shadow:0 16px 40px rgba(15,30,60,.12),0 0 0 1px rgba(15,118,210,.12)}
+.exp-card:hover::after{opacity:1}
+.exp-card-num{
+  font-family:'Space Mono',monospace;font-size:.65rem;color:var(--muted);
+  letter-spacing:.1em;margin-bottom:1.2rem;opacity:.6;
+}
+.exp-icon-wrap{
+  width:44px;height:44px;border-radius:10px;
+  background:rgba(15,118,210,.08);border:1px solid rgba(15,118,210,.18);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;margin-bottom:1.2rem;transition:all .3s;
+}
+.exp-card:hover .exp-icon-wrap{background:rgba(15,118,210,.15);border-color:rgba(15,118,210,.4);box-shadow:0 0 20px rgba(15,118,210,.15)}
+.exp-h{font-family:'Space Grotesk',sans-serif;font-size:.95rem;font-weight:600;color:var(--ink);margin-bottom:.5rem;letter-spacing:-.01em}
+.exp-p{font-size:.82rem;color:var(--muted);line-height:1.72}
+
+/* ─── EXPERIENCE / TIMELINE ─── */
+.tl-outer{display:grid;grid-template-columns:220px 1fr;gap:3rem;align-items:start}
+.tl-sidebar{position:sticky;top:7rem}
+.tl-sidebar-title{font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;color:var(--ink);letter-spacing:-.03em;line-height:1.2;margin-bottom:1rem}
+.tl-sidebar-p{font-size:.85rem;color:var(--muted);line-height:1.7}
+
+.tl-list{position:relative;padding-left:2rem;border-left:1px solid var(--border2)}
+
+.tl-item{
+  padding-bottom:3rem;position:relative;
+  opacity:0;animation:riseUp .7s forwards;
+}
+.tl-item:last-child{padding-bottom:0}
+
+/* dot */
+.tl-item::before{
+  content:'';position:absolute;
+  left:calc(-2rem - 5px);top:.35rem;
+  width:10px;height:10px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--accent);
+  box-shadow:0 0 12px rgba(15,118,210,.4);
+}
+.tl-item.current::before{background:var(--accent);animation:pulseDot 2s infinite}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(15,118,210,.45)}50%{box-shadow:0 0 0 8px rgba(15,118,210,0)}}
+
+.tl-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:1.6rem 1.8rem;transition:border-color .3s;
+}
+.tl-item.current .tl-card{border-color:rgba(15,118,210,.25);background:rgba(15,118,210,.03)}
+.tl-card:hover{border-color:var(--border2)}
+
+.tl-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.8rem;flex-wrap:wrap}
+.tl-badge{
+  font-size:.64rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  padding:.2rem .6rem;border-radius:4px;white-space:nowrap;
+}
+.badge-current{background:rgba(5,150,105,.09);color:var(--green);border:1px solid rgba(5,150,105,.22)}
+.badge-past{background:rgba(15,118,210,.08);color:var(--accent);border:1px solid rgba(15,118,210,.18)}
+.badge-edu{background:rgba(124,58,237,.07);color:var(--purple);border:1px solid rgba(124,58,237,.2)}
+
+.tl-role{font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:600;color:var(--ink);margin-bottom:.25rem;letter-spacing:-.01em}
+.tl-meta{display:flex;align-items:center;gap:.6rem;margin-bottom:.85rem;flex-wrap:wrap}
+.tl-co{font-size:.82rem;font-weight:600;color:var(--accent)}
+.tl-dot-sep{color:var(--border2)}
+.tl-date{font-size:.78rem;color:var(--muted);font-family:'Space Mono',monospace}
+.tl-desc{font-size:.85rem;color:var(--ink2);line-height:1.8}
+
+/* Company logo area */
+.tl-logo-area{
+  width:44px;height:44px;border-radius:10px;
+  background:var(--surface2);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex-shrink:0;
+  overflow:hidden;
+}
+.tl-logo-area img{width:100%;height:100%;object-fit:contain;padding:6px}
+
+/* ─── SERVICES ─── */
+.svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.svc-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:2rem 2.2rem;display:flex;gap:1.5rem;align-items:flex-start;
+  transition:all .3s;opacity:0;animation:riseUp .6s forwards;position:relative;overflow:hidden;
+}
+.svc-card::before{
+  content:'';position:absolute;top:0;right:0;
+  width:120px;height:120px;
+  background:radial-gradient(circle,rgba(15,118,210,.05) 0%,transparent 70%);
+  transition:opacity .3s;opacity:0;
+}
+.svc-card:hover{border-color:var(--border3);transform:translateY(-4px);box-shadow:0 12px 35px rgba(15,30,60,.1)}
+.svc-card:hover::before{opacity:1}
+.svc-card-num{
+  font-family:'Space Grotesk',sans-serif;font-size:3rem;font-weight:800;
+  color:rgba(82,157,219,.1);line-height:.9;flex-shrink:0;min-width:2.5rem;
+  transition:color .3s;
+}
+.svc-card:hover .svc-card-num{color:rgba(82,157,219,.22)}
+.svc-body h3{font-family:'Space Grotesk',sans-serif;font-size:.97rem;font-weight:600;color:var(--ink);margin-bottom:.5rem;letter-spacing:-.01em}
+.svc-body p{font-size:.83rem;color:var(--muted);line-height:1.75;margin-bottom:.9rem}
+.svc-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.svc-tag{font-size:.65rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:rgba(15,118,210,.07);border:1px solid rgba(15,118,210,.18);padding:.22rem .6rem;border-radius:4px}
+
+/* ─── PROJECTS ─── */
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.proj-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  display:flex;flex-direction:column;overflow:hidden;
+  transition:all .35s;opacity:0;animation:riseUp .6s forwards;
+}
+.proj-card:hover{border-color:var(--border3);transform:translateY(-5px);box-shadow:0 16px 40px rgba(15,30,60,.12)}
+
+/* Project image area */
+.proj-img{
+  width:100%;aspect-ratio:16/9;
+  background:var(--surface2);position:relative;overflow:hidden;
+}
+.proj-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.proj-card:hover .proj-img img{transform:scale(1.05)}
+
+/* Image placeholder */
+.img-placeholder{
+  width:100%;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.6rem;
+  background:linear-gradient(135deg,#EEF1F7 0%,#E8EDF5 100%);
+}
+.img-placeholder-icon{font-size:2rem;opacity:.35}
+.img-placeholder-label{font-size:.65rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);opacity:.6}
+.img-placeholder-hint{font-size:.68rem;color:var(--accent);opacity:.7}
+
+.proj-img-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(10,15,30,.55) 0%,transparent 60%);
+}
+
+.proj-body{padding:1.5rem;flex:1;display:flex;flex-direction:column;gap:.5rem}
+.proj-type{font-size:.65rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.proj-title{font-family:'Space Grotesk',sans-serif;font-size:.97rem;font-weight:600;color:var(--ink);letter-spacing:-.01em;line-height:1.3}
+.proj-desc{font-size:.81rem;color:var(--muted);line-height:1.75;flex:1}
+.proj-outcome{
+  display:flex;align-items:center;gap:.5rem;
+  font-size:.77rem;font-weight:500;color:var(--green);
+  padding-top:.8rem;border-top:1px solid var(--border);margin-top:.3rem;
+}
+.proj-outcome::before{content:'↗';font-size:.9rem}
+
+/* ─── CONTACT ─── */
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
+.contact-h{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.2rem,4vw,3.5rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-bottom:1.2rem}
+.contact-h em{font-style:normal;color:var(--accent)}
+.contact-p{font-size:.97rem;color:var(--muted);line-height:1.85;max-width:40ch;margin-bottom:2rem}
+
+.contact-links{display:flex;flex-direction:column;gap:1rem}
+.c-link{
+  display:flex;align-items:center;gap:1.1rem;
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:1.1rem 1.4rem;text-decoration:none;transition:all .25s;
+}
+.c-link:hover{border-color:var(--border3);background:var(--surface2);transform:translateX(5px);box-shadow:0 6px 20px rgba(15,30,60,.08)}
+.c-icon{
+  width:42px;height:42px;border-radius:10px;
+  background:rgba(15,118,210,.08);border:1px solid rgba(15,118,210,.18);
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;
+}
+.c-label{font-size:.7rem;color:var(--muted);font-weight:500;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.15rem}
+.c-val{font-size:.9rem;color:var(--ink);font-weight:500}
+
+/* ─── FOOTER ─── */
+footer{
+  padding:1.4rem 5rem;
+  display:flex;justify-content:space-between;align-items:center;
+  border-top:1px solid var(--border);background:var(--bg);
+  position:relative;z-index:1;background:var(--bg);
+}
+.foot-l{font-size:.78rem;color:var(--muted)}
+.foot-r{display:flex;gap:.5rem}
+.cert-pill{
+  font-size:.65rem;font-weight:600;letter-spacing:.07em;
+  color:var(--accent);background:rgba(15,118,210,.07);
+  border:1px solid rgba(15,118,210,.18);padding:.2rem .6rem;border-radius:4px;
+}
+
+/* ─── SCROLL PROGRESS ─── */
+#progress-bar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:300;box-shadow:0 0 8px rgba(15,118,210,.3);transition:width .1s linear}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes riseUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeLeft{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:translateX(0)}}
+
+.hero-left{opacity:0;animation:fadeUp 1s .1s forwards}
+
+/* stagger */
+.exp-card:nth-child(1){animation-delay:.05s}.exp-card:nth-child(2){animation-delay:.12s}.exp-card:nth-child(3){animation-delay:.19s}
+.exp-card:nth-child(4){animation-delay:.26s}.exp-card:nth-child(5){animation-delay:.33s}.exp-card:nth-child(6){animation-delay:.4s}
+.svc-card:nth-child(1){animation-delay:.05s}.svc-card:nth-child(2){animation-delay:.12s}.svc-card:nth-child(3){animation-delay:.19s}
+.svc-card:nth-child(4){animation-delay:.26s}.svc-card:nth-child(5){animation-delay:.33s}.svc-card:nth-child(6){animation-delay:.4s}
+.proj-card:nth-child(1){animation-delay:.05s}.proj-card:nth-child(2){animation-delay:.12s}.proj-card:nth-child(3){animation-delay:.19s}
+.proj-card:nth-child(4){animation-delay:.26s}.proj-card:nth-child(5){animation-delay:.33s}.proj-card:nth-child(6){animation-delay:.4s}
+.tl-item:nth-child(1){animation-delay:.08s}.tl-item:nth-child(2){animation-delay:.18s}.tl-item:nth-child(3){animation-delay:.28s}
+.tl-item:nth-child(4){animation-delay:.38s}.tl-item:nth-child(5){animation-delay:.48s}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1100px){
+  .exp-grid{grid-template-columns:repeat(2,1fr)}
+  .proj-grid{grid-template-columns:repeat(2,1fr)}
+  .tl-outer{grid-template-columns:1fr}
+  .tl-sidebar{position:static}
+  .about-grid{grid-template-columns:1fr}
+}
+@media(max-width:900px){
+  nav{padding:.9rem 2rem}
+  .hero{grid-template-columns:1fr;padding:7rem 2rem 3rem}
+  .hero-right{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .profile-photo-wrap{display:none}
+  section{padding:4.5rem 2rem}
+  .svc-grid{grid-template-columns:1fr}
+  .proj-grid{grid-template-columns:1fr}
+  .contact-inner{grid-template-columns:1fr}
+  footer{padding:1.2rem 2rem;flex-direction:column;gap:.8rem;text-align:center}
+  .stats-strip{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  .nav-links{display:none}
+  .exp-grid{grid-template-columns:1fr}
+  body{cursor:auto}
+  #cur,#cur-ring{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Elements -->
+<div id="cur"></div>
+<div id="cur-ring"></div>
+<div id="progress-bar"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<!-- ═══════════════════════════ NAV ═══════════════════════════ -->
+<nav id="nav">
+  <a href="#home" class="nav-brand">
+    <div class="nav-brand-mark">MA</div>
+    <span class="nav-brand-name">Mubarak <span>Alsahli</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════════════════ HERO ═══════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-eyebrow"><span class="blink"></span> Available for Advisory & Consulting</div>
+    <h1 class="hero-name">
+      <span class="line1">Mubarak</span>
+      <span class="line2">Alsahli</span>
+    </h1>
+    <p class="hero-certs">CCO<span>·</span>GRCP<span>·</span>GRCA<span>·</span>ICEP</p>
+    <p class="hero-bio">Enterprise Compliance Specialist with deep expertise in Governance, Risk & Compliance — building regulatory frameworks, driving AML programs, and turning complex regulations into clear, actionable systems.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-solid">Get in Touch →</a>
+      <a href="#projects" class="btn btn-ghost">View Projects</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <!-- ★ PROFILE PHOTO — replace src with your photo path or URL -->
+    <div class="profile-photo-wrap">
+      <img src="YOUR_PHOTO_HERE.jpg" alt="Mubarak Alsahli"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="photo-placeholder" style="display:none">
+        <div class="photo-placeholder-icon">🖼️</div>
+        <p class="photo-placeholder-text">Add your professional photo here</p>
+        <span class="photo-placeholder-hint">Replace src="YOUR_PHOTO_HERE.jpg"</span>
+      </div>
+      <div class="profile-glow"></div>
+    </div>
+
+    <div class="hero-chips">
+      <div class="chip"><span class="chip-val">5+</span> Certifications</div>
+      <div class="chip"><span class="chip-val">3+</span> Yrs GRC</div>
+      <div class="chip"><span class="chip-val">🇸🇦</span> Riyadh</div>
+      <div class="chip"><span class="chip-val">●</span> Open</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ STATS ═══════════════════════════ -->
+<div class="stats-strip">
+  <div class="stat-cell"><span class="stat-n" data-target="5">0</span><p class="stat-l">Certifications</p></div>
+  <div class="stat-cell"><span class="stat-n" data-target="3">0</span><p class="stat-l">Years in GRC</p></div>
+  <div class="stat-cell"><span class="stat-n" data-target="3">0</span><p class="stat-l">Organizations</p></div>
+  <div class="stat-cell"><span class="stat-n" data-target="6">0</span><p class="stat-l">Projects Delivered</p></div>
+</div>
+
+<!-- ═══════════════════════════ ABOUT ═══════════════════════════ -->
+<section id="about">
+  <p class="eyebrow">01 About</p>
+  <h2 class="section-h">Building Trust Through<br><em>Compliance & Integrity</em></h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I am a results-driven compliance professional with deep expertise in regulatory compliance, governance, and risk management. I have a verifiable track record of enhancing organizational integrity, building scalable compliance frameworks, and promoting a culture of ethical conduct.</p>
+      <p>My background spans the financial sector and government entities, giving me a well-rounded perspective on Saudi Arabia's regulatory landscape. I hold a Bachelor's in Language Interpretation & Translation from King Saud University — a precision-based foundation that directly sharpens my ability to interpret complex regulatory texts.</p>
+      <p>Currently serving as Enterprise Compliance Specialist at RER (Real Estate General Authority), I lead AML oversight, Whistleblowing programs, and the organization-wide Regulatory Communication framework.</p>
+      <div class="tags-wrap">
+        <span class="tag">Regulatory Compliance</span><span class="tag">Risk Management</span>
+        <span class="tag">Corporate Governance</span><span class="tag">AML</span>
+        <span class="tag">Whistleblowing</span><span class="tag">Compliance Dashboards</span>
+        <span class="tag">Policy Management</span><span class="tag">GDPR</span>
+        <span class="tag">Data Analysis</span><span class="tag">Excel & Access</span>
+        <span class="tag">Arabic / English</span>
+      </div>
+    </div>
+
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="t-dot" style="background:#FF5F57"></div>
+        <div class="t-dot" style="background:#FFBD2E;margin-left:5px"></div>
+        <div class="t-dot" style="background:#28CA41;margin-left:5px"></div>
+        <span class="t-title" style="color:#9CA8BE">mubarak.profile.json</span>
+      </div>
+      <div class="terminal-body">
+        <div class="t-line"><span class="t-key">status</span><span class="t-val ok">Open to Opportunities</span></div>
+        <div class="t-line"><span class="t-key">location</span><span class="t-val">Riyadh, Saudi Arabia</span></div>
+        <div class="t-line"><span class="t-key">role</span><span class="t-val">Enterprise Compliance Specialist</span></div>
+        <div class="t-line"><span class="t-key">org</span><span class="t-val accent">RER | السجل العقاري</span></div>
+        <div class="t-line"><span class="t-key">focus</span><span class="t-val">GRC · AML · Regulatory</span></div>
+        <div class="t-line"><span class="t-key">education</span><span class="t-val">King Saud University</span></div>
+        <div class="t-line"><span class="t-key">languages</span><span class="t-val">Arabic · English</span></div>
+        <div class="t-line"><span class="t-key">linkedin</span><span class="t-val accent">mubarak2u</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ EXPERTISE ═══════════════════════════ -->
+<section id="expertise" class="section-alt">
+  <p class="eyebrow">02 Expertise</p>
+  <h2 class="section-h">Areas of <em>Deep Expertise</em></h2>
+  <p class="section-sub">Six core domains where I bring hands-on experience and certified knowledge.</p>
+  <div class="exp-grid">
+    <div class="exp-card"><p class="exp-card-num">01 —</p><div class="exp-icon-wrap">⚖️</div><h3 class="exp-h">Regulatory Compliance</h3><p class="exp-p">Designing and managing compliance programs, monitoring regulatory obligations, and building compliance matrices that ensure timely adherence across all departments.</p></div>
+    <div class="exp-card"><p class="exp-card-num">02 —</p><div class="exp-icon-wrap">🛡️</div><h3 class="exp-h">Risk Management</h3><p class="exp-p">Identifying and assessing operational and regulatory risks, establishing internal control frameworks, and developing mitigation strategies aligned with organizational goals.</p></div>
+    <div class="exp-card"><p class="exp-card-num">03 —</p><div class="exp-icon-wrap">🏛️</div><h3 class="exp-h">Corporate Governance</h3><p class="exp-p">Supporting governance structures, embedding best practices into institutional policies, and driving cross-functional accountability frameworks organization-wide.</p></div>
+    <div class="exp-card"><p class="exp-card-num">04 —</p><div class="exp-icon-wrap">📊</div><h3 class="exp-h">Compliance Analytics</h3><p class="exp-p">Building real-time compliance dashboards and KRI/KCI reporting tools that give boards and senior leadership full visibility into the compliance posture.</p></div>
+    <div class="exp-card"><p class="exp-card-num">05 —</p><div class="exp-icon-wrap">🔍</div><h3 class="exp-h">AML & Financial Crime</h3><p class="exp-p">Overseeing Anti-Money Laundering frameworks, implementing AML controls, and developing policies to mitigate financial crime risks in line with FATF standards.</p></div>
+    <div class="exp-card"><p class="exp-card-num">06 —</p><div class="exp-icon-wrap">🤝</div><h3 class="exp-h">Ethics & Culture</h3><p class="exp-p">Embedding a culture of integrity through whistleblowing program management, ethical policy advocacy, and organization-wide compliance awareness initiatives.</p></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ EXPERIENCE ═══════════════════════════ -->
+<section id="experience">
+  <p class="eyebrow">03 Experience</p>
+  <h2 class="section-h">Career <em>Journey</em></h2>
+  <div class="tl-outer">
+    <div class="tl-sidebar">
+      <h3 class="tl-sidebar-title">3+ Years<br>in GRC</h3>
+      <p class="tl-sidebar-p">From international cooperation to banking compliance and now leading enterprise GRC at one of Saudi Arabia's key government entities.</p>
+    </div>
+    <div class="tl-list">
+
+      <div class="tl-item current">
+        <div class="tl-card">
+          <div class="tl-top">
+            <div>
+              <h3 class="tl-role">Enterprise Compliance Specialist</h3>
+              <div class="tl-meta">
+                <span class="tl-co">RER | Real Estate General Authority</span>
+                <span class="tl-dot-sep">·</span>
+                <!-- ★ COMPANY LOGO — replace src with logo path -->
+                <div class="tl-logo-area">
+                  <img src="RER_LOGO_HERE.png" alt="RER"
+                    onerror="this.style.display='none';this.parentElement.textContent='🏢'">
+                </div>
+              </div>
+              <div class="tl-meta"><span class="tl-date">Apr 2026 — Present</span></div>
+            </div>
+            <span class="tl-badge badge-current">Current</span>
+          </div>
+          <p class="tl-desc">Leading compliance initiatives across RER, including designing a comprehensive Regulatory Communication (RC) framework — with SLAs, escalation protocols, and centralized tracking. Oversees AML controls and Whistleblowing programs, ensuring alignment with governance and confidentiality standards.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-card">
+          <div class="tl-top">
+            <div>
+              <h3 class="tl-role">Enterprise Compliance Analyst</h3>
+              <div class="tl-meta">
+                <span class="tl-co">RER | Real Estate General Authority</span>
+                <span class="tl-dot-sep">·</span>
+                <div class="tl-logo-area">
+                  <img src="RER_LOGO_HERE.png" alt="RER"
+                    onerror="this.style.display='none';this.parentElement.textContent='🏢'">
+                </div>
+              </div>
+              <div class="tl-meta"><span class="tl-date">Dec 2024 — Apr 2026</span></div>
+            </div>
+            <span class="tl-badge badge-past">RER</span>
+          </div>
+          <p class="tl-desc">Supported implementation of compliance and regulatory requirements, monitored regulatory communications, and built compliance tracking logs and dashboards. Worked cross-functionally to support audit requirements and build mature compliance operations.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-card">
+          <div class="tl-top">
+            <div>
+              <h3 class="tl-role">Compliance Officer</h3>
+              <div class="tl-meta">
+                <span class="tl-co">Arab National Bank</span>
+                <span class="tl-dot-sep">·</span>
+                <!-- ★ BANK LOGO -->
+                <div class="tl-logo-area">
+                  <img src="ANB_LOGO_HERE.png" alt="ANB"
+                    onerror="this.style.display='none';this.parentElement.textContent='🏦'">
+                </div>
+              </div>
+              <div class="tl-meta"><span class="tl-date">Aug 2023 — Dec 2024</span></div>
+            </div>
+            <span class="tl-badge badge-past">Banking</span>
+          </div>
+          <p class="tl-desc">Implemented regulatory rules into compliance matrices, maintained compliance databases, consulted with Legal on regulatory issues, analyzed high-risk compliance matters, and reported regulatory developments to senior management.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-card">
+          <div class="tl-top">
+            <div>
+              <h3 class="tl-role">International Cooperation Trainee</h3>
+              <div class="tl-meta">
+                <span class="tl-co">Ministry of Communications & IT</span>
+                <span class="tl-dot-sep">·</span>
+                <div class="tl-logo-area">🏛️</div>
+              </div>
+              <div class="tl-meta"><span class="tl-date">Sep 2022 — Apr 2023</span></div>
+            </div>
+            <span class="tl-badge badge-past">Gov</span>
+          </div>
+          <p class="tl-desc">Managed international cooperation programs, enhanced bilateral and multilateral partnerships, and coordinated cross-border projects ensuring alignment with strategic objectives and regulatory requirements.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-card">
+          <div class="tl-top">
+            <div>
+              <h3 class="tl-role">B.A. — Language Interpretation & Translation</h3>
+              <div class="tl-meta">
+                <span class="tl-co">King Saud University</span>
+                <span class="tl-dot-sep">·</span>
+                <div class="tl-logo-area">
+                  <!-- ★ KSU LOGO -->
+                  <img src="KSU_LOGO_HERE.png" alt="KSU"
+                    onerror="this.style.display='none';this.parentElement.textContent='🎓'">
+                </div>
+              </div>
+              <div class="tl-meta"><span class="tl-date">2018 — 2022</span></div>
+            </div>
+            <span class="tl-badge badge-edu">Education</span>
+          </div>
+          <p class="tl-desc">Specialized in English–Arabic translation and interpretation, developing strong analytical and linguistic skills for interpreting complex regulatory texts, legal frameworks, and compliance documentation with precision.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ SERVICES ═══════════════════════════ -->
+<section id="services" class="section-alt">
+  <p class="eyebrow">04 Services</p>
+  <h2 class="section-h">What I Can <em>Do For You</em></h2>
+  <p class="section-sub">Whether you're a company building a compliance function or hiring a specialist — here's how I can add value.</p>
+  <div class="svc-grid">
+    <div class="svc-card"><div class="svc-card-num">01</div><div class="svc-body"><h3>GRC Framework Design</h3><p>End-to-end Governance, Risk & Compliance frameworks tailored to your organization's regulatory environment, size, and risk appetite — from policy architecture to implementation roadmaps.</p><div class="svc-tags"><span class="svc-tag">Policy Design</span><span class="svc-tag">Risk Appetite</span><span class="svc-tag">GRC Maturity</span></div></div></div>
+    <div class="svc-card"><div class="svc-card-num">02</div><div class="svc-body"><h3>Regulatory Compliance Advisory</h3><p>Helping organizations understand and implement requirements from SAMA, CMA, NCA, and other Saudi authorities — including compliance gap assessments and remediation plans.</p><div class="svc-tags"><span class="svc-tag">SAMA</span><span class="svc-tag">CMA</span><span class="svc-tag">Gap Assessment</span></div></div></div>
+    <div class="svc-card"><div class="svc-card-num">03</div><div class="svc-body"><h3>AML Program Development</h3><p>Designing and implementing Anti-Money Laundering controls, policies, and monitoring mechanisms aligned with FATF standards and local regulatory expectations to mitigate financial crime risk.</p><div class="svc-tags"><span class="svc-tag">AML Controls</span><span class="svc-tag">FATF</span><span class="svc-tag">Financial Crime</span></div></div></div>
+    <div class="svc-card"><div class="svc-card-num">04</div><div class="svc-body"><h3>Compliance Reporting & Dashboards</h3><p>Developing real-time compliance tracking tools, KRI/KCI dashboards, and management reporting frameworks that give boards and senior leadership clear visibility into compliance posture.</p><div class="svc-tags"><span class="svc-tag">KRI / KCI</span><span class="svc-tag">Dashboards</span><span class="svc-tag">Board Reporting</span></div></div></div>
+    <div class="svc-card"><div class="svc-card-num">05</div><div class="svc-body"><h3>Regulatory Communication Management</h3><p>Structuring and centralizing regulatory correspondence workflows — establishing SLAs, escalation protocols, and tracking systems to ensure timely, accountable responses to regulators.</p><div class="svc-tags"><span class="svc-tag">SLA Design</span><span class="svc-tag">Escalation Protocols</span><span class="svc-tag">RC Frameworks</span></div></div></div>
+    <div class="svc-card"><div class="svc-card-num">06</div><div class="svc-body"><h3>Whistleblowing & Ethics Programs</h3><p>Establishing and managing whistleblowing channels, case-handling procedures, and ethics policies that create a psychologically safe environment and uphold organizational integrity.</p><div class="svc-tags"><span class="svc-tag">Whistleblowing</span><span class="svc-tag">Ethics Policy</span><span class="svc-tag">Confidentiality</span></div></div></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ PROJECTS ═══════════════════════════ -->
+<section id="projects">
+  <p class="eyebrow">05 Projects</p>
+  <h2 class="section-h">Selected <em>Projects</em></h2>
+  <p class="section-sub">Key initiatives I have led or contributed to across different organizations.</p>
+  <div class="proj-grid">
+
+    <div class="proj-card">
+      <div class="proj-img">
+        <!-- ★ PROJECT IMAGE — replace src -->
+        <img src="PROJECT_1_IMAGE.jpg" alt="Regulatory Communication Framework"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="img-placeholder" style="display:none">
+          <div class="img-placeholder-icon">📡</div>
+          <span class="img-placeholder-label">Project Image</span>
+          <span class="img-placeholder-hint">Replace PROJECT_1_IMAGE.jpg</span>
+        </div>
+        <div class="proj-img-overlay"></div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-type">Framework Design</p>
+        <h3 class="proj-title">Regulatory Communication Framework</h3>
+        <p class="proj-desc">Designed a comprehensive RC framework at RER covering inbound, outbound, and internal regulatory communications — with SLAs, escalation protocols, and a centralized tracking system.</p>
+        <p class="proj-outcome">Significantly improved response efficiency and accountability organization-wide.</p>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-img">
+        <img src="PROJECT_2_IMAGE.jpg" alt="AML Controls"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="img-placeholder" style="display:none">
+          <div class="img-placeholder-icon">🔒</div>
+          <span class="img-placeholder-label">Project Image</span>
+          <span class="img-placeholder-hint">Replace PROJECT_2_IMAGE.jpg</span>
+        </div>
+        <div class="proj-img-overlay"></div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-type">AML & Financial Crime</p>
+        <h3 class="proj-title">AML Controls Implementation</h3>
+        <p class="proj-desc">Led AML controls implementation at RER, developing supporting policies and procedures to detect, prevent, and report financial crime risks aligned with regulatory expectations.</p>
+        <p class="proj-outcome">Elevated AML compliance maturity and reduced regulatory risk exposure.</p>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-img">
+        <img src="PROJECT_3_IMAGE.jpg" alt="Compliance Dashboards"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="img-placeholder" style="display:none">
+          <div class="img-placeholder-icon">📊</div>
+          <span class="img-placeholder-label">Project Image</span>
+          <span class="img-placeholder-hint">Replace PROJECT_3_IMAGE.jpg</span>
+        </div>
+        <div class="proj-img-overlay"></div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-type">Reporting & Analytics</p>
+        <h3 class="proj-title">Compliance Dashboards & Reporting Tools</h3>
+        <p class="proj-desc">Developed regulatory reporting dashboards providing real-time compliance insights to senior management and board committees, replacing manual tracking with structured data visualization.</p>
+        <p class="proj-outcome">Enabled data-driven decision making at the executive and committee level.</p>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-img">
+        <img src="PROJECT_4_IMAGE.jpg" alt="Whistleblowing Program"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="img-placeholder" style="display:none">
+          <div class="img-placeholder-icon">🛡️</div>
+          <span class="img-placeholder-label">Project Image</span>
+          <span class="img-placeholder-hint">Replace PROJECT_4_IMAGE.jpg</span>
+        </div>
+        <div class="proj-img-overlay"></div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-type">Ethics & Governance</p>
+        <h3 class="proj-title">Whistleblowing Program Management</h3>
+        <p class="proj-desc">Managed end-to-end whistleblowing operations including secure reporting channels, case-handling procedures, and alignment with governance and confidentiality standards.</p>
+        <p class="proj-outcome">Strengthened trust, integrity, and ethical accountability across the organization.</p>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-img">
+        <img src="PROJECT_5_IMAGE.jpg" alt="Compliance Tracking"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="img-placeholder" style="display:none">
+          <div class="img-placeholder-icon">📋</div>
+          <span class="img-placeholder-label">Project Image</span>
+          <span class="img-placeholder-hint">Replace PROJECT_5_IMAGE.jpg</span>
+        </div>
+        <div class="proj-img-overlay"></div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-type">Compliance Matrices</p>
+        <h3 class="proj-title">Compliance Tracking & Obligation Management</h3>
+        <p class="proj-desc">Built compliance matrices and obligation registers at Arab National Bank, translating regulatory requirements into structured tracking systems with timely internal follow-up processes.</p>
+        <p class="proj-outcome">Improved regulatory adherence and reduced instances of missed obligations.</p>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-img">
+        <img src="PROJECT_6_IMAGE.jpg" alt="Compliance Culture"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="img-placeholder" style="display:none">
+          <div class="img-placeholder-icon">🌐</div>
+          <span class="img-placeholder-label">Project Image</span>
+          <span class="img-placeholder-hint">Replace PROJECT_6_IMAGE.jpg</span>
+        </div>
+        <div class="proj-img-overlay"></div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-type">Cross-Functional</p>
+        <h3 class="proj-title">Compliance Culture Embedding</h3>
+        <p class="proj-desc">Drove cross-functional initiatives to embed compliance in business processes at RER — including regulatory visit management, advisory tracking, and policy lifecycle management.</p>
+        <p class="proj-outcome">Elevated organizational compliance readiness and overall GRC maturity.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════ CONTACT ═══════════════════════════ -->
+<section id="contact" class="section-alt">
+  <p class="eyebrow">06 Contact</p>
+  <div class="contact-inner">
+    <div>
+      <h2 class="contact-h">Let's Work<br><em>Together</em></h2>
+      <p class="contact-p">Open to advisory engagements, consulting projects, and meaningful conversations around GRC, AML, and regulatory compliance. Let's connect and explore how I can add value to your organization.</p>
+      <a href="https://www.linkedin.com/in/mubarak2u/" target="_blank" class="btn btn-solid">Connect on LinkedIn →</a>
+    </div>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/mubarak2u/" target="_blank" class="c-link">
+        <div class="c-icon">💼</div>
+        <div><p class="c-label">LinkedIn</p><p class="c-val">linkedin.com/in/mubarak2u</p></div>
+      </a>
+      <a href="mailto:your@email.com" class="c-link">
+        <div class="c-icon">✉️</div>
+        <div><p class="c-label">Email</p><p class="c-val">your@email.com</p></div>
+      </a>
+      <div class="c-link" style="cursor:default">
+        <div class="c-icon">📍</div>
+        <div><p class="c-label">Location</p><p class="c-val">Riyadh, Saudi Arabia</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
+<footer>
+  <p class="foot-l">© 2026 Mubarak Alsahli — All rights reserved</p>
+  <div class="foot-r">
+    <span class="cert-pill">CCO</span>
+    <span class="cert-pill">GRCP</span>
+    <span class="cert-pill">GRCA</span>
+    <span class="cert-pill">ICEP</span>
+  </div>
+</footer>
+
+<script>
+/* ── Cursor ── */
+const cur = document.getElementById('cur');
+const ring = document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function loop(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button,.exp-card,.svc-card,.proj-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hovering'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hovering'));
+});
+
+/* ── Scroll progress ── */
+const bar=document.getElementById('progress-bar');
+window.addEventListener('scroll',()=>{
+  const pct=window.scrollY/(document.body.scrollHeight-window.innerHeight)*100;
+  bar.style.width=pct+'%';
+});
+
+/* ── Nav scroll ── */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>60));
+
+/* ── Active nav ── */
+const secs=document.querySelectorAll('section[id]');
+const links=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  secs.forEach(s=>{if(window.scrollY>=s.offsetTop-140)cur=s.id});
+  links.forEach(a=>{
+    a.classList.toggle('active',a.getAttribute('href')==='#'+cur);
+  });
+},{passive:true});
+
+/* ── Scroll reveal ── */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.style.animationPlayState='running'});
+},{threshold:.08});
+document.querySelectorAll('.exp-card,.svc-card,.proj-card,.tl-item').forEach(el=>{
+  el.style.animationPlayState='paused';obs.observe(el);
+});
+
+/* ── Counter animation ── */
+const cobs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target,target=+el.dataset.target;
+    let v=0;const step=target/45;
+    const t=setInterval(()=>{v+=step;if(v>=target){el.textContent=target+'+';clearInterval(t)}else el.textContent=Math.floor(v)},30);
+    cobs.unobserve(el);
+  });
+},{threshold:.5});
+document.querySelectorAll('.stat-n[data-target]').forEach(c=>cobs.observe(c));
+
+/* ── Smooth tilt on cards ── */
+document.querySelectorAll('.exp-card,.proj-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=((e.clientX-r.left)/r.width-.5)*10;
+    const y=((e.clientY-r.top)/r.height-.5)*-10;
+    card.style.transform=`translateY(-6px) rotateX(${y}deg) rotateY(${x}deg)`;
+    card.style.transition='transform .05s';
+  });
+  card.addEventListener('mouseleave',()=>{
+    card.style.transform='';
+    card.style.transition='transform .4s ease';
+  });
+});
+</script>
+</body>
+</html>
